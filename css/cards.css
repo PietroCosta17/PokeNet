@@ -21,7 +21,7 @@
 }
 
 .tcg-card:hover {
-  transform: translateY(-8px) rotate(-1deg) scale(1.02);
+  transform: scale(1.05);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .5), 0 0 24px var(--tema);
 }
 
