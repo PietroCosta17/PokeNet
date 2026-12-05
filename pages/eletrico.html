@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartas Elétrico | PokéNet</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/temas.css">
+</head>
+<body class="tema-eletrico">
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="container">
+      <a class="nav-logo" href="../index.html">
+        <img src="../img/pngegg.png" alt="">
+        <span>PokéNet</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="menu-principal">
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="fantasma.html">Fantasma</a></li>
+        <li><a href="psiquico.html">Psíquico</a></li>
+        <li><a href="fada.html">Fada</a></li>
+        <li><a href="eletrico.html" aria-current="page">Elétrico</a></li>
+        <li><a href="../equipe.html">Equipe</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-tipo">
+      <div class="container">
+        <h1>Tipo Elétrico</h1>
+        <p>Pokémon do tipo Elétrico: rápidos, brilhantes e cheios de energia.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Cartas do tipo Elétrico">
+      <!-- O js/api.js lê o data-tipo e cria 6 cards aqui -->
+      <div id="cards" class="grid-cards" data-tipo="electric" aria-live="polite" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>PokéNet · Projeto de escola · Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a></p>
+      <p>Pokémon e seus personagens são marcas da Nintendo / Game Freak. Projeto estritamente educacional.</p>
+    </div>
+  </footer>
+
+  <script src="../js/menu.js"></script>
+  <script src="../js/api.js"></script>
+</body>
+</html>

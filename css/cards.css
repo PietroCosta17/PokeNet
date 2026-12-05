@@ -1,0 +1,165 @@
+/* ==========================================================
+   cards.css — Anatomia da carta colecionável estilo TCG
+   Usa as variáveis --tema, --tema-escuro e --tema-claro
+   definidas em temas.css para cada elemento.
+   ========================================================== */
+
+.tcg-card {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(160deg, var(--tema) 0%, var(--tema-escuro) 100%);
+  border: 8px solid var(--destaque);
+  /* moldura dourada estilo TCG */
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--sombra), inset 0 0 0 2px rgba(0, 0, 0, .25);
+  color: #1a1a1a;
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tcg-card:hover {
+  transform: translateY(-8px) rotate(-1deg) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5), 0 0 24px var(--tema);
+}
+
+/* ---------- Cabeçalho: nome + HP ---------- */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, .88);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.card-header h3 {
+  font-size: 1.05rem;
+  letter-spacing: .5px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-header .num {
+  color: #666;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.card-hp {
+  font-weight: 700;
+  color: #c1121f;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+
+.card-hp small {
+  font-size: .65rem;
+  margin-right: 2px;
+}
+
+/* ---------- Ilustração ---------- */
+.card-img {
+  background:
+    radial-gradient(circle at 50% 40%, #fff 0%, var(--tema-claro) 70%);
+  border: 4px solid #d9d9d9;
+  border-radius: 10px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .25);
+}
+
+.card-img img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35));
+  transition: transform .3s;
+}
+
+.tcg-card:hover .card-img img {
+  transform: scale(1.08);
+}
+
+/* ---------- Badges de tipo ---------- */
+.card-types {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #fff;
+  background: #777;
+  border: 2px solid rgba(255, 255, 255, .6);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+/* ---------- Altura / Peso ---------- */
+.card-info {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, .88);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: .9rem;
+}
+
+/* ---------- Barras de status ---------- */
+.card-stats {
+  background: rgba(255, 255, 255, .88);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 38px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.stat .barra {
+  height: 8px;
+  background: #ddd;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stat .barra span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--tema), var(--tema-escuro));
+  width: 0;
+  animation: encher .8s ease-out forwards;
+}
+
+.stat .valor {
+  text-align: right;
+  color: #444;
+}
+
+@keyframes encher {
+  to {
+    width: var(--pct);
+  }
+}
