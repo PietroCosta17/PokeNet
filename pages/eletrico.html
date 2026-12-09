@@ -36,8 +36,56 @@
     </section>
 
     <section class="container" aria-label="Cartas do tipo Elétrico">
-      <!-- O js/api.js lê o data-tipo e cria 6 cards aqui -->
-      <div id="cards" class="grid-cards" data-tipo="electric" aria-live="polite" aria-busy="true"></div>
+      <!-- O js/api.js lê o data-tipo e preenche os modelos abaixo com os dados da API -->
+      <div id="cards" class="grid-cards" data-tipo="electric" aria-live="polite" aria-busy="true">
+        <div id="estado-loading" class="estado loading" role="status">
+          <div class="pokebola"></div>
+          <p>Invocando cartas elementais...</p>
+        </div>
+        <div id="estado-erro" class="estado erro" role="alert" hidden>
+          <strong>Ops! Não foi possível carregar as cartas.</strong>
+          <p id="motivo-erro"></p>
+          <button class="btn" type="button" id="btn-tentar-novamente">Tentar novamente</button>
+        </div>
+      </div>
+
+      <!-- Modelo de cada carta (o JS clona e preenche os campos) -->
+      <template id="modelo-card">
+        <article class="tcg-card">
+          <header class="card-header">
+            <h3><span class="num" data-campo="id"></span><span data-campo="nome"></span></h3>
+            <span class="card-hp"><small>HP</small><span data-campo="hp"></span></span>
+          </header>
+          <div class="card-img">
+            <img data-campo="imagem" alt="" loading="lazy">
+          </div>
+          <div class="card-types" data-campo="tipos"></div>
+          <p class="card-info">
+            <span><strong>Alt:</strong> <span data-campo="altura"></span> m</span>
+            <span><strong>Peso:</strong> <span data-campo="peso"></span> kg</span>
+          </p>
+          <div class="card-stats">
+            <div class="stat" data-stat="attack">
+              <span>ATK</span>
+              <div class="barra"><span></span></div>
+              <span class="valor"></span>
+            </div>
+            <div class="stat" data-stat="defense">
+              <span>DEF</span>
+              <div class="barra"><span></span></div>
+              <span class="valor"></span>
+            </div>
+            <div class="stat" data-stat="speed">
+              <span>SPD</span>
+              <div class="barra"><span></span></div>
+              <span class="valor"></span>
+            </div>
+          </div>
+        </article>
+      </template>
+
+      <!-- Modelo de cada badge de tipo -->
+      <template id="modelo-badge"><span class="badge"></span></template>
     </section>
   </main>
 
@@ -52,3 +100,4 @@
   <script src="../js/api.js"></script>
 </body>
 </html>
+ 

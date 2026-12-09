@@ -1,11 +1,12 @@
-/* js/menu.js — Menu hambúrguer da navbar (mobile) */
-document.addEventListener('DOMContentLoaded', () => {
-  const botao = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('menu-principal');
-  if (!botao || !menu) return;
+// js/menu.js — Menu hambúrguer da navbar (mobile)
 
-  botao.addEventListener('click', () => {
-    const aberto = menu.classList.toggle('aberto');
-    botao.setAttribute('aria-expanded', String(aberto));
-  });
-});
+const botaoMenu = document.querySelector(".nav-toggle");
+const menuPrincipal = document.getElementById("menu-principal");
+
+if (botaoMenu && menuPrincipal) {
+    botaoMenu.addEventListener("click", () => {
+        const aberto = menuPrincipal.classList.toggle("aberto");
+        botaoMenu.setAttribute("aria-expanded", aberto);
+    });
+}
+ 
