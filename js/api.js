@@ -6,7 +6,7 @@ const API_BASE = "https://pokeapi.co/api/v2";
 const QTD_CARDS = 6;
 const TIMEOUT_MS = 10000;
 
-const container = document.querySelector("[data-tipo]");
+const container = document.querySelector("[data-tipo]"); //---
 const estadoLoading = document.getElementById("estado-loading");
 const estadoErro = document.getElementById("estado-erro");
 const campoMotivoErro = document.getElementById("motivo-erro");
@@ -15,10 +15,10 @@ const modeloCard = document.getElementById("modelo-card");
 const modeloBadge = document.getElementById("modelo-badge");
 
 // RN: nomes em maiúsculas e sem hífens (ex.: "mr-mime" -> "MR MIME")
-const formatarNome = (nome) => nome.replace(/-/g, " ").toUpperCase();
+const formatarNome = (nome) => nome.replace(/-/g, " ").toUpperCase(); //---
 
 // RN01 e RN02: altura (dm) -> metros e peso (hg) -> kg
-const dividirPorDez = (valor) => (valor / 10).toFixed(1);
+const dividirPorDez = (valor) => (valor / 10).toFixed(1);  //---
 
 const pegarStat = (p, nome) =>
     p.stats.find((item) => item.stat.name === nome)?.base_stat ?? 0;
