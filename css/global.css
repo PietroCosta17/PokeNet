@@ -659,11 +659,18 @@ code {
   border-radius: var(--raio);
   padding: 26px 20px;
   text-align: center;
-  border-top: 5px solid var(--destaque);
+  background-color: var(--corPrin);
+  border: 1px solid rgba(255, 255, 255, .1);
+  transition: transform .2s, border-color .2s;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+}
+
+.membro:hover {
+  transform: translateY(-6px);
+  border-color: var(--destaque);
 }
 
 .membro img {
