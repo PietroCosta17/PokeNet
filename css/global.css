@@ -146,6 +146,13 @@ button {
   font-weight: 600;
 }
 
+/* Menu hambúrguer sem JS: checkbox escondido + label como botão */
+.nav-check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .nav-toggle {
   display: none;
   background: transparent;
@@ -154,6 +161,14 @@ button {
   border-radius: 10px;
   padding: 6px 12px;
   font-size: 1.2rem;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-check:focus-visible + .nav-toggle {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
 }
 
 /* ---------- Seções gerais ---------- */
@@ -421,12 +436,16 @@ button {
     flex-direction: column;
     align-items: stretch;
     padding: 12px 20px 20px;
-    background: var(--bg-2);
-    border-bottom: 2px solid rgba(255, 203, 5, .35);
+    background: var(--corPrin);
+    border-bottom: 2px solid rgba(255, 255, 255, .15);
   }
 
-  .nav-links.aberto {
+  .nav-check:checked ~ .nav-links {
     display: flex;
+  }
+
+  .nav-check:checked + .nav-toggle {
+    background: rgba(255, 255, 255, .1);
   }
 
   .nav-links a {
