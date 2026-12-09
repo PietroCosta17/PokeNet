@@ -9,15 +9,15 @@
   <link rel="stylesheet" href="css/temas.css">
 </head>
 <body>
-  <nav class="navbar" aria-label="Navegação principal">
+  <nav aria-label="Navegação principal">
     <div class="container">
-      <a class="nav-logo" href="index.html">
+      <a class="logo" href="index.html">
         <img src="img/pngegg.png" alt="">
         <span>PokéNet</span>
       </a>
-      <input type="checkbox" id="nav-check" class="nav-check" aria-label="Abrir ou fechar o menu">
-      <label for="nav-check" class="nav-toggle" aria-hidden="true">☰</label>
-      <ul class="nav-links" id="menu-principal">
+      <input type="checkbox" id="check" aria-label="Abrir ou fechar o menu">
+      <label for="check" class="hamburguer" aria-hidden="true">☰</label>
+      <ul class="links">
         <li><a href="index.html" aria-current="page">Início</a></li>
         <li><a href="pages/fantasma.html">Fantasma</a></li>
         <li><a href="pages/psiquico.html">Psíquico</a></li>
@@ -28,31 +28,29 @@
     </div>
   </nav>
 <main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>Encontre seus Pokémon favoritos </h1> 
-        <h2>Um portal interativo desenvolvido no Curso Técnico em Desenvolvimento de Sistemas do SENAI. Aqui unimos design web e consumo de dados em tempo real para transformar personagens da série japonesa em cartas colecionáveis digitais.
+  <section class="banner">
+    <div>
+      <h1>Encontre seus Pokémon favoritos </h1>
+      <h2>Um portal interativo desenvolvido no Curso Técnico em Desenvolvimento de Sistemas do SENAI. Aqui unimos design web e consumo de dados em tempo real para transformar personagens da série japonesa em cartas colecionáveis digitais.
 </h2>
-        <div class="hero-botoes">
-          <a class="btn" href="#elementos">Escolher elemento</a>
-          <a class="btn btn-sec" href="equipe.html">Conhecer a equipe</a>
-        </div>
+      <div class="botoes">
+        <a class="btn" href="#elementos">Escolher elemento</a>
+        <a class="btn btn-borda" href="equipe.html">Conhecer a equipe</a>
       </div>
-      <div class="hero-visual">
-  <img id="pokebola" src="./img/pngegg.png" alt="Descrição da imagem">
-</div>
+    </div>
+    <div class="banner-img">
+      <img src="./img/pngegg.png" alt="Descrição da imagem">
     </div>
   </section> <br>
-</br>
+<br>
 <section class="funcionamento">
-  <div class="rectangle">
-            <h3 class="rectangle-title">Como o Portal Funciona</h3>
-            <p class="rectangle-description">
+  <div class="caixa">
+            <h3>Como o Portal Funciona</h3>
+            <p class="caixa-texto">
                 O objetivo deste site é levantar informações dinâmicas e colocar em prática as tecnologias aprendidas em sala de aula, desde a estruturação das páginas até o versionamento em equipe no GitHub
             </p>
-            <div class="team-box">
-                <p class="team-members">
+            <div class="caixa-api">
+                <p>
                     A PokéAPI: Todos os dados exibidos nas cartas como imagens oficiais, tipos, altura, peso e atributos são buscados automaticamente na PokéAPI. Ela é uma API RESTful gratuita, com retorno em formato JSON aberto, CORS liberado para acesso direto no navegador e sem necessidade de chaves secretas
                 </p>
             </div>
@@ -63,8 +61,8 @@
       <div class="container">
         <h2>Escolha um elemento</h2>
         <p class="sub">Cada página reúne 6 cartas de Pokémon daquela categoria, buscadas dinamicamente.</p>
-        <div class="menu-grid">
-        <a class="menu-card tema-fantasma" href="pages/fantasma.html">
+        <div class="cards-elementos">
+        <a class="card-elemento" href="pages/fantasma.html">
         
 <img src="./img/FANTASMAVERDADEIRO.png" alt="">
           <h3>Fantasma</h3>
@@ -72,21 +70,21 @@
         </a>
 
 
-        <a class="menu-card tema-psiquico" href="pages/psiquico.html">
+        <a class="card-elemento" href="pages/psiquico.html">
         <img src="./img/PSIQUICOVERDADEIRO.png" alt="">
           <h3>Psíquico</h3>
           <p>Ver cartas do elemento Psíquico</p>
         </a>
 
 
-        <a class="menu-card tema-fada" href="pages/fada.html">
+        <a class="card-elemento" href="pages/fada.html">
         <img src="./img/FADAVERDADEIRO.png" alt="">
           <h3>Fada</h3>
           <p>Ver cartas do elemento Fada</p>
         </a>
 
 
-        <a class="menu-card tema-eletrico" href="pages/eletrico.html">
+        <a class="card-elemento" href="pages/eletrico.html">
         <img src="./img/ELETRICOVERDADEIRO.png" alt="">
           <h3>Elétrico</h3>
           <p>Ver cartas do elemento Elétrico</p>
@@ -100,24 +98,24 @@
     <h2>Tecnologias Utilizadas</h2>
     <p class="sub">As ferramentas que usamos para construir o portal.</p>
 
-    <div class="tech-grid">
-      <article class="tech-card">
+    <div class="cards-tecnologias">
+      <article class="card-tecnologia">
         <h3>HTML5</h3>
         <p>Estruturação semântica de todas as páginas e organização acessível do conteúdo.</p>
       </article>
 
-      <article class="tech-card">
+      <article class="card-tecnologia">
         <h3>CSS3</h3>
         <p>Estilização das cartas no padrão TCG, paletas de cores temáticas e layout responsivo para computador, tablet e celular.</p>
       </article>
 
-      <article class="tech-card">
+      <article class="card-tecnologia">
         <h3>JavaScript ES6</h3>
         <p>Requisições assíncronas em lote para carregar 6 Pokémon por categoria, conversão de medidas e atualização dinâmica na tela.</p>
       </article>
 
-      <article class="tech-card">
-        <h3>Insomnia &amp; GitHub</h3>
+      <article class="card-tecnologia">
+        <h3>Insomnia GitHub</h3>
         <p>Validação prévia dos endpoints da API no Insomnia e trabalho colaborativo com branches e Pull Requests no GitHub.</p>
       </article>
     </div>
@@ -130,7 +128,7 @@
 
 
 
-   <footer class="footer">
+   <footer>
     <div class="container">
       <p>PokéNetv Site · Projeto De escola · Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a></p>
       <p>Pokémon e seus personagens são marcas da Nintendo / Game Freak. Projeto estritamente educacional.</p>

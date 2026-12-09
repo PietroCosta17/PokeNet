@@ -9,15 +9,15 @@
   <link rel="stylesheet" href="../css/temas.css">
 </head>
 <body class="tema-psiquico">
-  <nav class="navbar" aria-label="Navegação principal">
+  <nav aria-label="Navegação principal">
     <div class="container">
-      <a class="nav-logo" href="../index.html">
+      <a class="logo" href="../index.html">
         <img src="../img/pngegg.png" alt="">
         <span>PokéNet</span>
       </a>
-      <input type="checkbox" id="nav-check" class="nav-check" aria-label="Abrir ou fechar o menu">
-      <label for="nav-check" class="nav-toggle" aria-hidden="true">☰</label>
-      <ul class="nav-links" id="menu-principal">
+      <input type="checkbox" id="check" aria-label="Abrir ou fechar o menu">
+      <label for="check" class="hamburguer" aria-hidden="true">☰</label>
+      <ul class="links">
         <li><a href="../index.html">Início</a></li>
         <li><a href="fantasma.html">Fantasma</a></li>
         <li><a href="psiquico.html" aria-current="page">Psíquico</a></li>
@@ -29,7 +29,7 @@
   </nav>
 
   <main>
-    <section class="hero-tipo">
+    <section class="titulo-pagina">
       <div class="container">
         <h1>Tipo Psíquico</h1>
         <p>Pokémon do tipo Psíquico: mentes poderosas que dominam a telecinese.</p>
@@ -38,7 +38,7 @@
 
     <section class="container" aria-label="Cartas do tipo Psíquico">
       <!-- O js/api.js lê o data-tipo e preenche os modelos abaixo com os dados da API -->
-      <div id="cards" class="grid-cards" data-tipo="psychic" aria-live="polite" aria-busy="true">
+      <div id="cards" class="cards-pokemon" data-tipo="psychic" aria-live="polite" aria-busy="true">
         <div id="estado-loading" class="estado loading" role="status">
           <div class="pokebola"></div>
           <p>Invocando cartas elementais...</p>
@@ -52,33 +52,30 @@
 
       <!-- Modelo de cada carta (o JS clona e preenche os campos) -->
       <template id="modelo-card">
-        <article class="tcg-card">
-          <header class="card-header">
+        <article class="card-pokemon">
+          <header class="card-topo">
             <h3><span class="num" data-campo="id"></span><span data-campo="nome"></span></h3>
             <span class="card-hp"><small>HP</small><span data-campo="hp"></span></span>
           </header>
           <div class="card-img">
             <img data-campo="imagem" alt="" loading="lazy">
           </div>
-          <div class="card-types" data-campo="tipos"></div>
+          <div class="card-tipos" data-campo="tipos"></div>
           <p class="card-info">
             <span><strong>Alt:</strong> <span data-campo="altura"></span> m</span>
             <span><strong>Peso:</strong> <span data-campo="peso"></span> kg</span>
           </p>
-          <div class="card-stats">
+          <div class="card-status">
             <div class="stat" data-stat="attack">
               <span>ATK</span>
-              <div class="barra"><span></span></div>
               <span class="valor"></span>
             </div>
             <div class="stat" data-stat="defense">
               <span>DEF</span>
-              <div class="barra"><span></span></div>
               <span class="valor"></span>
             </div>
             <div class="stat" data-stat="speed">
               <span>SPD</span>
-              <div class="barra"><span></span></div>
               <span class="valor"></span>
             </div>
           </div>
@@ -90,7 +87,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer>
     <div class="container">
       <p>PokéNet · Projeto de escola · Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a></p>
       <p>Pokémon e seus personagens são marcas da Nintendo / Game Freak. Projeto estritamente educacional.</p>

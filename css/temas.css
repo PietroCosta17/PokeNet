@@ -1,148 +1,50 @@
-/* ==========================================================
-   temas.css — Paleta visual por elemento
-   Aplique a classe no <body>: tema-fogo | tema-agua | tema-terra | tema-planta
-   ========================================================== */
+/* cores de cada elemento (a classe vai no body) */
 
-body.tema-fogo {
-  --tema: #f2692b;
-  --tema-escuro: #b8321a;
-  --tema-claro: #ffd9b8;
-  --destaque-pagina: #ff8a3d;
-}
-
-body.tema-agua {
-  --tema: #3d8ff0;
-  --tema-escuro: #1d4fa8;
-  --tema-claro: #cfe6ff;
-  --destaque-pagina: #5fb0ff;
-}
-
-body.tema-terra {
-  --tema: #b8864b;
-  --tema-escuro: #6e4a22;
-  --tema-claro: #f0dfc4;
-  --destaque-pagina: #d9a766;
-}
-
-body.tema-planta {
-  --tema: #4cb84c;
-  --tema-escuro: #23762f;
-  --tema-claro: #d6f5cf;
-  --destaque-pagina: #6fd66f;
-}
-
-/* Detalhe de cor no título e fundo de cada página */
-body.tema-fogo,
-body.tema-agua,
-body.tema-terra,
-body.tema-planta {
-  background:
-    radial-gradient(1100px 520px at 15% -10%, color-mix(in srgb, var(--tema) 45%, transparent), transparent 62%),
-    var(--bg);
-}
-
-.hero-tipo h1 {
-  color: var(--destaque-pagina);
-}
-
-/* Cores dos badges por tipo (classe vem do nome do tipo na PokéAPI) */
-.badge.fire {
-  background: #f2692b;
-}
-
-.badge.water {
-  background: #3d8ff0;
-}
-
-.badge.grass {
-  background: #4cb84c;
-}
-
-.badge.poison {
-  background: #9b4fc0;
-}
-
-.badge.ground {
-  background: #b8864b;
-}
-
-.badge.rock {
-  background: #8a7a52;
-}
-
-.badge.flying {
-  background: #7ba2e8;
-}
-
-.badge.bug {
-  background: #8fb52a;
-}
-
-.badge.normal {
-  background: #8c8c7c;
-}
-
-.badge.electric {
-  background: #e0b400;
-}
-
-.badge.ice {
-  background: #5cc7d1;
-}
-
-.badge.fighting {
-  background: #c1392b;
-}
-
-.badge.psychic {
-  background: #e8508a;
-}
-
-.badge.ghost {
-  background: #6a5aa3;
-}
-
-.badge.dragon {
-  background: #5a4bd1;
-}
-
-.badge.dark {
-  background: #5a4a40;
-}
-
-.badge.steel {
-  background: #8a9bb0;
-}
-
-.badge.fairy {
-  background: #e690c8;
-}
-/* ---------- Temas dos tipos atuais ---------- */
 body.tema-fantasma {
-  --tema: #6a5aa3;
-  --tema-escuro: #3d3270;
-  --tema-claro: #e3dcf7;
-  --destaque-pagina: #9b8ce0;
+  --cor: #6a5aa3;
+  --cor-escura: #3d3270;
+  --cor-clara: #e3dcf7;
+  --cor-titulo: #9b8ce0;
 }
 
 body.tema-psiquico {
-  --tema: #e8508a;
-  --tema-escuro: #a3235a;
-  --tema-claro: #fcd3e4;
-  --destaque-pagina: #ff7fb0;
+  --cor: #e8508a;
+  --cor-escura: #a3235a;
+  --cor-clara: #fcd3e4;
+  --cor-titulo: #ff7fb0;
 }
 
 body.tema-fada {
-  --tema: #e690c8;
-  --tema-escuro: #b0558f;
-  --tema-claro: #fbe0f1;
-  --destaque-pagina: #f5b3dc;
+  --cor: #e690c8;
+  --cor-escura: #b0558f;
+  --cor-clara: #fbe0f1;
+  --cor-titulo: #f5b3dc;
 }
 
 body.tema-eletrico {
-  --tema: #e0b400;
-  --tema-escuro: #a37f00;
-  --tema-claro: #fff1b8;
-  --destaque-pagina: #ffd633;
+  --cor: #e0b400;
+  --cor-escura: #a37f00;
+  --cor-clara: #fff1b8;
+  --cor-titulo: #ffd633;
 }
 
+/* cor de cada tipo (a classe vem da pokeapi) */
+
+.badge.fire { background: #f2692b; }
+.badge.water { background: #3d8ff0; }
+.badge.grass { background: #4cb84c; }
+.badge.poison { background: #9b4fc0; }
+.badge.ground { background: #b8864b; }
+.badge.rock { background: #8a7a52; }
+.badge.flying { background: #7ba2e8; }
+.badge.bug { background: #8fb52a; }
+.badge.normal { background: #8c8c7c; }
+.badge.electric { background: #e0b400; }
+.badge.ice { background: #5cc7d1; }
+.badge.fighting { background: #c1392b; }
+.badge.psychic { background: #e8508a; }
+.badge.ghost { background: #6a5aa3; }
+.badge.dragon { background: #5a4bd1; }
+.badge.dark { background: #5a4a40; }
+.badge.steel { background: #8a9bb0; }
+.badge.fairy { background: #e690c8; }
