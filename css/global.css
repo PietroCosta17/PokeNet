@@ -8,16 +8,19 @@
   --sombra: 0 10px 30px rgba(0, 0, 0, .35);
 }
 
+/* reset: zera margem e padding e faz a borda contar no tamanho dos elementos */
 *{
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* rolagem suave quando clica em link com # (ex: #elementos) */
 html {
   scroll-behavior: smooth;
 }
 
+/* fonte, fundo preto, cor do texto e espaço entre as linhas */
 body {
   font-family: "Fredoka", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background: black;
@@ -25,20 +28,24 @@ body {
   line-height: 1.6;
 }
 
+/* imagem nunca passa do tamanho da tela */
 img {
   max-width: 100%;
   display: block;
 }
 
+/* link sem sublinhado e com a mesma cor do texto em volta */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* tira as bolinhas das listas */
 ul {
   list-style: none;
 }
 
+/* botão usa a mesma fonte do site e mostra a mãozinha */
 button {
   font: inherit;
   cursor: pointer;
@@ -46,6 +53,7 @@ button {
 
 
 
+/* espaço nas laterais do conteúdo */
 .container {
   padding: 0 20px;
 }
@@ -58,6 +66,7 @@ nav {
   background: var(--azul);
 }
 
+/* dentro do menu: logo na esquerda e links na direita */
 nav .container {
   display: flex;
   align-items: center;
@@ -65,6 +74,7 @@ nav .container {
   min-height: 68px;
 }
 
+/* logo e nome do site lado a lado */
 .logo {
   display: flex;
   align-items: center;
@@ -73,17 +83,20 @@ nav .container {
   font-size: 1.25rem;
 }
 
+/* tamanho da imagem da logo */
 .logo img {
   width: 40px;
   height: 40px;
 }
 
+/* lista de links do menu em linha */
 .links {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
+/* cada link do menu */
 .links a {
   padding: 8px 14px;
   border-radius: 1.5vh;
@@ -92,11 +105,13 @@ nav .container {
   transition: background .2s, color .2s;
 }
 
+/* link do menu quando passa o mouse */
 .links a:hover {
   background: rgba(255, 255, 255, .08);
   color: var(--texto);
 }
 
+/* link da página que está aberta (fica destacado) */
 .links a[aria-current="page"] {
   background: var(--destaque);
   color: #1a1a1a;
@@ -110,6 +125,7 @@ nav .container {
   pointer-events: none;
 }
 
+/* botão ☰ (fica escondido no computador) */
 .hamburguer {
   display: none;
   border: 2px solid var(--texto-suave);
@@ -121,6 +137,7 @@ nav .container {
   user-select: none;
 }
 
+/* contorno no ☰ quando navega pelo teclado */
 #check:focus-visible + .hamburguer {
   outline: 3px solid var(--destaque);
   outline-offset: 3px;
@@ -138,21 +155,25 @@ nav .container {
   transition: transform .15s, box-shadow .15s;
 }
 
+/* botão cresce um pouco quando passa o mouse */
 .btn:hover {
   transform: scale(1.05);
 }
 
+/* botão afunda quando clica */
 .btn:active {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #b38f00;
 }
 
+/* botão secundário: transparente e só com borda */
 .btn-borda {
   background: transparent;
   color: var(--texto);
   border: 2px solid var(--texto-suave);
 }
 
+/* fundo clarinho quando passa o mouse no botão com borda */
 .btn-borda:hover {
   background: rgba(255, 255, 255, .08);
 }
@@ -172,12 +193,14 @@ nav .container {
   background-position: center;
 }
 
+/* título grande do banner */
 .banner h1 {
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   line-height: 1.15;
   margin: 10px 0 16px;
 }
 
+/* texto menor embaixo do título */
 .banner h2 {
   font-size: 2.4vh;
   margin-bottom: 8px;
@@ -185,6 +208,7 @@ nav .container {
   font-weight: 400;
 }
 
+/* os dois botões do banner lado a lado */
 .botoes {
   display: flex;
   gap: 14px;
@@ -192,6 +216,7 @@ nav .container {
   margin-top: 28px;
 }
 
+/* área da imagem (pokébola) do banner */
 .banner-img {
   height: 340px;
   display: flex;
@@ -199,6 +224,7 @@ nav .container {
   justify-content: center;
 }
 
+/* deixa a imagem do banner mais escura */
 .banner-img img {
   max-height: 70%;
   filter: brightness(0.75);
@@ -211,6 +237,7 @@ nav .container {
   padding: 4vh 0;
 }
 
+/* caixa azul com borda e sombra */
 .caixa {
   width: 80%;
   background: var(--azul);
@@ -221,11 +248,13 @@ nav .container {
   transition: transform .3s ease, box-shadow .3s ease;
 }
 
+/* caixa sobe um pouquinho quando passa o mouse */
 .caixa:hover {
   transform: translateY(-0.4vh);
   box-shadow: 0 1.2vh 2.5vh rgba(0, 0, 0, .25);
 }
 
+/* título da caixa */
 .caixa h3 {
   color: #fffdf8;
   font-size: 2.8vh;
@@ -234,12 +263,14 @@ nav .container {
   margin-bottom: 1.5vh;
 }
 
+/* parágrafo da caixa */
 .caixa-texto {
   color: #edeae1;
   font-size: 1.9vh;
   margin-bottom: 2.5vh;
 }
 
+/* quadrado mais escuro dentro da caixa (parte da PokéAPI) */
 .caixa-api {
   background: rgba(0, 0, 0, .18);
   padding: 2vh 2.5vh;
@@ -251,6 +282,7 @@ nav .container {
   padding: 56px 0;
 }
 
+/* título da seção (centralizado) */
 .secao h2 {
   font-size: 5vh;
   margin-bottom: 8px;
@@ -258,6 +290,7 @@ nav .container {
   justify-content: center;
 }
 
+/* texto pequeno embaixo do título da seção */
 .sub {
   color: var(--texto-suave);
   font-size: 2vh;
@@ -271,11 +304,13 @@ nav .container {
   padding: 48px 0 8px;
 }
 
+/* título da página (usa a cor do tema) */
 .titulo-pagina h1 {
   font-size: clamp(2rem, 5vw, 3rem);
   color: var(--cor-titulo);
 }
 
+/* descrição embaixo do título da página */
 .titulo-pagina p {
   color: var(--texto-suave);
   max-width: 65ch;
@@ -289,6 +324,7 @@ nav .container {
   display: grid;
 }
 
+/* grid das cartas de pokémon: 3 colunas */
 .cards-pokemon {
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
@@ -296,12 +332,14 @@ nav .container {
   justify-items: center;
 }
 
+/* grids da home: 4 colunas */
 .cards-elementos,
 .cards-tecnologias {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
+/* grid da equipe: 3 colunas */
 .cards-equipe {
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
@@ -318,15 +356,18 @@ nav .container {
   transition: transform .2s;
 }
 
+/* card cresce quando passa o mouse */
 .card-elemento:hover {
   transform: scale(1.05);
 }
 
+/* nome do elemento */
 .card-elemento h3 {
   font-size: 1.4rem;
   margin: 6px 0 2px;
 }
 
+/* frase embaixo do nome */
 .card-elemento p {
   font-size: .9rem;
   opacity: .9;
@@ -343,16 +384,19 @@ nav .container {
   transition: transform .2s, border-color .2s;
 }
 
+/* card sobe e a borda fica azul quando passa o mouse */
 .card-tecnologia:hover {
   transform: translateY(-6px);
   border-color: var(--destaque);
 }
 
+/* nome da tecnologia */
 .card-tecnologia h3 {
   font-size: 1.25rem;
   margin-bottom: 8px;
 }
 
+/* descrição da tecnologia */
 .card-tecnologia p {
   color: var(--texto-suave);
   font-size: .95rem;
@@ -372,11 +416,13 @@ nav .container {
   gap: 6px;
 }
 
+/* card sobe e a borda fica azul quando passa o mouse */
 .card-membro:hover {
   transform: translateY(-6px);
   border-color: var(--destaque);
 }
 
+/* foto redonda do membro */
 .card-membro img {
   width: 140px;
   height: 140px;
@@ -394,6 +440,7 @@ nav .container {
   color: var(--texto-suave);
 }
 
+/* pokébola que fica girando enquanto carrega */
 .pokebola {
   width: 64px;
   height: 64px;
@@ -405,6 +452,7 @@ nav .container {
   animation: girar 1s linear infinite;
 }
 
+/* botãozinho do meio da pokébola */
 .pokebola::after {
   content: "";
   position: absolute;
@@ -418,12 +466,14 @@ nav .container {
   border-radius: 50%;
 }
 
+/* animação de girar */
 @keyframes girar {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* caixa vermelha de erro */
 .erro {
   background: rgba(255, 90, 95, .12);
   border: 2px solid #ff5a5f;
@@ -433,6 +483,7 @@ nav .container {
   margin-inline: auto;
 }
 
+/* título da mensagem de erro */
 .erro strong {
   display: block;
   font-size: 1.15rem;
@@ -440,6 +491,7 @@ nav .container {
   margin-bottom: 6px;
 }
 
+/* espaço em cima do botão 'tentar novamente' */
 .erro .btn {
   margin-top: 16px;
 }
@@ -453,20 +505,24 @@ footer {
   font-size: .92rem;
 }
 
+/* link do rodapé na cor de destaque */
 footer a {
   color: var(--destaque);
 }
 
 /* responsivo */
 @media (max-width: 992px) {
+  /* banner vira 1 coluna */
   .banner {
     grid-template-columns: 1fr;
   }
 
+  /* esconde a imagem do banner */
   .banner-img {
     display: none;
   }
 
+  /* grids com 2 colunas */
   .cards-pokemon,
   .cards-elementos,
   .cards-tecnologias,
@@ -475,11 +531,14 @@ footer a {
   }
 }
 
+/* celular: aparece o ☰ e o menu vira uma lista que abre embaixo */
 @media (max-width: 768px) {
+  /* mostra o botão ☰ */
   .hamburguer {
     display: block;
   }
 
+  /* esconde os links e deixa eles prontos pra abrir como lista embaixo do menu */
   .links   {
     display: none;
     position: absolute;
@@ -493,21 +552,25 @@ footer a {
     border-bottom: 2px solid rgba(255, 255, 255, .15);
   }
   
+  /* checkbox marcado = menu aberto */
   #check:checked ~ .links {
     display: flex;
   }
 
+  /* ☰ fica com fundo clarinho quando o menu está aberto */
   #check:checked + .hamburguer {
     background: rgba(255, 255, 255, .1);
   }
 
+  /* links maiores pra clicar com o dedo */
   .links a {
     padding: 12px 14px;
   }
 }
 
-/* */
+/* celular pequeno: grids com 1 coluna */
 @media (max-width: 600px) {
+  /* grids com 1 coluna */
   .cards-pokemon,
   .cards-elementos,
   .cards-tecnologias,

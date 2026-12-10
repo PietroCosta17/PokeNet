@@ -1,5 +1,12 @@
+/* variáveis de cada tema:
+   --cor: cor principal da carta
+   --cor-escura: final do degradê da carta
+   --cor-clara: fundo atrás da imagem do pokémon
+   --cor-titulo: cor do título da página */
+
 /* cores de cada elemento (a classe vai no body) */
 
+/* tema fantasma (roxo) */
 body.tema-fantasma {
   --cor: #6a5aa3;
   --cor-escura: #3d3270;
@@ -7,6 +14,7 @@ body.tema-fantasma {
   --cor-titulo: #9b8ce0;
 }
 
+/* tema psíquico (rosa) */
 body.tema-psiquico {
   --cor: #e8508a;
   --cor-escura: #a3235a;
@@ -14,6 +22,7 @@ body.tema-psiquico {
   --cor-titulo: #ff7fb0;
 }
 
+/* tema fada (rosa claro) */
 body.tema-fada {
   --cor: #e690c8;
   --cor-escura: #b0558f;
@@ -21,6 +30,7 @@ body.tema-fada {
   --cor-titulo: #f5b3dc;
 }
 
+/* tema elétrico (amarelo) */
 body.tema-eletrico {
   --cor: #e0b400;
   --cor-escura: #a37f00;
