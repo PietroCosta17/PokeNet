@@ -1,4 +1,3 @@
-
 // Endereço principal da PokéAPI
 const API_BASE = "https://pokeapi.co/api/v2";
 
@@ -14,6 +13,7 @@ const campoMotivoErro = document.getElementById("motivo-erro");
 const botaoTentarNovamente = document.getElementById("btn-tentar-novamente");
 const modeloCard = document.getElementById("modelo-card");
 const modeloBadge = document.getElementById("modelo-badge");
+const botaoRandomizar = document.getElementById("btn-randomizar");
 
 
 // Função responsável por buscar os dados na API
@@ -32,6 +32,27 @@ async function buscarDados(url) {
 
     // Devolve os dados recebidos
     return dados;
+}
+
+
+// Função responsável por embaralhar uma lista (algoritmo Fisher-Yates)
+function embaralhar(lista) {
+
+    // Faz uma cópia da lista para não alterar a original
+    const copia = [...lista];
+
+    // Percorre a lista de trás para frente
+    for (let i = copia.length - 1; i > 0; i--) {
+
+        // Sorteia uma posição entre 0 e i
+        const j = Math.floor(Math.random() * (i + 1));
+
+        // Troca os dois itens de lugar
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+
+    // Devolve a lista embaralhada
+    return copia;
 }
 
 
@@ -138,6 +159,9 @@ function exibirErro(erro) {
 // Função principal responsável por buscar e mostrar os Pokémon
 async function carregarCards() {
 
+    // Trava o botão de randomizar enquanto os cards carregam
+    botaoRandomizar.disabled = true;
+
     // Informa que o conteúdo está sendo atualizado
     container.setAttribute("aria-busy", "true");
 
@@ -163,8 +187,9 @@ async function carregarCards() {
             `${API_BASE}/type/${container.dataset.tipo}`
         );
 
-        // Seleciona apenas os primeiros 6 Pokémon da lista
-        const primeirosPokemons = dadosTipo.pokemon.slice(0, QTD_CARDS);
+        // Embaralha a lista e seleciona apenas os 6 primeiros
+        // Assim, a cada carregamento, os Pokémon mudam
+        const primeirosPokemons = embaralhar(dadosTipo.pokemon).slice(0, QTD_CARDS);
 
 
         // Busca as informações completas de cada Pokémon
@@ -196,6 +221,9 @@ async function carregarCards() {
     // Executa este bloco quando a busca terminar, dando certo ou errado
     } finally {
 
+        // Libera o botão de randomizar de novo
+        botaoRandomizar.disabled = false;
+
         // Esconde a mensagem de carregamento
         estadoLoading.hidden = true;
 
@@ -210,6 +238,9 @@ if (container) {
 
     // Adiciona um evento de clique ao botão para tentar buscar novamente
     botaoTentarNovamente.addEventListener("click", carregarCards);
+
+    // Adiciona um evento de clique ao botão que sorteia novos Pokémon
+    botaoRandomizar.addEventListener("click", carregarCards);
 
     // Executa a função principal assim que a página carregar o JavaScript
     carregarCards();

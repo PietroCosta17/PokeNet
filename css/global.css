@@ -579,3 +579,14 @@ footer a {
   }
 }
 
+/* botão de randomizar */
+#btn-randomizar {
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* botão travado enquanto carrega */
+.btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
