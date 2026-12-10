@@ -492,7 +492,7 @@ footer a {
     background: var(--azul);
     border-bottom: 2px solid rgba(255, 255, 255, .15);
   }
-
+  
   #check:checked ~ .links {
     display: flex;
   }
